@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Clear Quote Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <div class="max-w-2xl mx-auto bg-white shadow-xl min-h-screen">
+
+    <!-- Logo Header -->
+    <div class="p-6 bg-white text-center border-b-4 border-blue-900">
+      <img src="https://i.imgur.com/M3QE2ac.jpeg" 
+           alt="Vision Clear Restoration" 
+           class="mx-auto max-h-40 w-auto">
+      <div class="mt-4">
+        <p class="text-blue-700 text-xl font-semibold">Professional Window Cleaning</p>
+        <p class="text-blue-600 text-lg">So You Don't Have To!</p>
+      </div>
+    </div>
+
+    <!-- Page 1 -->
+    <div id="page1" class="p-6">
+      <h2 class="text-2xl font-semibold mb-6 text-center">Customer Information</h2>
+      <div class="space-y-5">
+        <div><label class="block text-sm font-medium mb-1">Full Name</label><input id="name" type="text" class="w-full p-4 border border-gray-300 rounded-2xl text-lg"></div>
+        <div><label class="block text-sm font-medium mb-1">Street Address</label><input id="street" type="text" class="w-full p-4 border border-gray-300 rounded-2xl text-lg"></div>
+        <div><label class="block text-sm font-medium mb-1">City, State, ZIP Code</label><input id="cityStateZip" type="text" class="w-full p-4 border border-gray-300 rounded-2xl text-lg" placeholder="e.g. Johnson City, TN 37601"></div>
+        <div><label class="block text-sm font-medium mb-1">Phone Number</label><input id="phone" type="tel" class="w-full p-4 border border-gray-300 rounded-2xl text-lg"></div>
+        <div><label class="block text-sm font-medium mb-1">Email Address</label><input id="email" type="email" class="w-full p-4 border border-gray-300 rounded-2xl text-lg"></div>
+      </div>
+      <button onclick="goToPage2()" class="mt-12 w-full bg-blue-600 text-white py-6 rounded-3xl text-xl font-medium">Next </button>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page2" class="p-6 hidden">
+      <h2 class="text-2xl font-semibold mb-6 text-center">Select House Style</h2>
+      <div class="space-y-4">
+        <div onclick="selectHouse('1 Level')" class="p-6 border-2 border-gray-200 hover:border-blue-500 rounded-3xl cursor-pointer text-center text-xl font-medium">1 Level House</div>
+        <div onclick="selectHouse('2 Level')" class="p-6 border-2 border-gray-200 hover:border-blue-500 rounded-3xl cursor-pointer text-center text-xl font-medium">2 Level House</div>
+        <div onclick="selectHouse('3 Level')" class="p-6 border-2 border-gray-200 hover:border-blue-500 rounded-3xl cursor-pointer text-center text-xl font-medium">3 Level House</div>
+      </div>
+      <button onclick="goBackToPage1()" class="mt-8 w-full bg-gray-300 py-5 rounded-3xl text-lg">Back</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div id="page3" class="p-6 hidden">
+      <h2 class="text-2xl font-semibold mb-6 text-center">Enter Window Counts</h2>
+      <p class="text-sm text-amber-600 text-center mb-8 font-medium">
+        *Note: If you have additional glass not listed here (ex: screen door, pivot windows, skylights, etc) enter each pane of glass as 1 under Sliding Doors.
+      </p>
+
+      <div class="space-y-8">
+        <div class="border border-gray-200 rounded-3xl p-6">
+          <img src="https://e8x4d3t2.delivery.rocketcdn.me/wp-content/uploads/2021/04/Casement.webp" class="w-56 mx-auto mb-4 rounded-xl">
+          <p class="font-semibold text-center text-lg">Single Casement and Bay Windows</p>
+          <p class="text-xs text-gray-500 text-center">(Count Each Pane)</p>
+          <input id="casement" type="number" value="0" class="w-full p-4 border border-gray-300 rounded-2xl text-center text-xl mt-4">
+        </div>
+
+        <div class="border border-gray-200 rounded-3xl p-6">
+          <img src="https://e8x4d3t2.delivery.rocketcdn.me/wp-content/uploads/2021/04/double_hung.webp" class="w-56 mx-auto mb-4 rounded-xl">
+          <p class="font-semibold text-center text-lg">Single or Double Hung Windows - Including Sliders</p>
+          <input id="doubleHung" type="number" value="0" class="w-full p-4 border border-gray-300 rounded-2xl text-center text-xl mt-4">
+        </div>
+
+        <div class="border border-gray-200 rounded-3xl p-6">
+          <img src="https://e8x4d3t2.delivery.rocketcdn.me/wp-content/uploads/2021/04/French_Doors.webp" class="w-56 mx-auto mb-4 rounded-xl">
+          <p class="font-semibold text-center text-lg">French Panes / Doors</p>
+          <p class="text-xs text-gray-500 text-center">(Count each individual pane)</p>
+          <input id="french" type="number" value="0" class="w-full p-4 border border-gray-300 rounded-2xl text-center text-xl mt-4">
+        </div>
+
+        <div class="border border-gray-200 rounded-3xl p-6">
+          <img src="https://www.bayviewwindows.ca/images_site/doors-images/replacement-sliding-patio-door.svg" class="w-56 mx-auto mb-4 rounded-xl">
+          <p class="font-semibold text-center text-lg">Sliding Doors</p>
+          <p class="text-xs text-amber-600 text-center font-medium">*Use this field for any additional glass panes too</p>
+          <input id="sliding" type="number" value="0" class="w-full p-4 border border-gray-300 rounded-2xl text-center text-xl mt-4">
+        </div>
+      </div>
+      <button onclick="goToPage4()" class="mt-10 w-full bg-blue-600 text-white py-6 rounded-3xl text-xl font-medium">Calculate Estimate </button>
+      <button onclick="goBackToPage2()" class="mt-4 w-full bg-gray-300 py-5 rounded-3xl text-lg">Back</button>
+    </div>
+
+    <!-- Page 4 -->
+    <div id="page4" class="p-6 hidden">
+      <h2 class="text-2xl font-semibold mb-6 text-center">Your Estimates</h2>
+      <p class="text-center text-amber-600 mb-8 text-sm font-medium">
+        Note: This is an estimate only. Actual cost may vary (higher or lower) based on window accessibility. 
+        An evaluation will be done prior to any services to verify the correct amount. 
+        For storm windows or other specialty windows, please contact us for pricing.
+      </p>
+
+      <div onclick="selectEstimate('Exterior Only')" class="mb-6 border-2 border-blue-500 hover:border-blue-600 rounded-3xl p-6 cursor-pointer">
+        <p class="text-lg font-semibold text-blue-600">EXTERIOR ONLY CLEANING</p>
+        <p id="extPrice" class="text-4xl font-bold text-green-600 mt-2">$189</p>
+      </div>
+
+      <div onclick="selectEstimate('Interior + Exterior')" class="border-2 border-blue-500 hover:border-blue-600 rounded-3xl p-6 cursor-pointer">
+        <p class="text-lg font-semibold text-blue-600">INTERIOR + EXTERIOR CLEANING</p>
+        <p id="intExtPrice" class="text-4xl font-bold text-green-600 mt-2">$325</p>
+      </div>
+
+      <button onclick="goBackToPage3()" class="mt-8 w-full bg-gray-300 py-5 rounded-3xl text-lg">Back</button>
+    </div>
+
+    <!-- Page 5 -->
+    <div id="page5" class="p-6 hidden">
+      <h2 class="text-2xl font-semibold mb-6 text-center">Preferred Appointment Time</h2>
+      <p class="text-center text-gray-600 mb-8">Select one or more preferred times</p>
+
+      <div class="space-y-4">
+        <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-2xl cursor-pointer hover:bg-gray-50">
+          <input type="checkbox" id="morning" class="w-5 h-5">
+          <span class="text-lg">Morning</span>
+        </label>
+        <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-2xl cursor-pointer hover:bg-gray-50">
+          <input type="checkbox" id="afternoon" class="w-5 h-5">
+          <span class="text-lg">Afternoon</span>
+        </label>
+        <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-2xl cursor-pointer hover:bg-gray-50">
+          <input type="checkbox" id="evening" class="w-5 h-5">
+          <span class="text-lg">Evening</span>
+        </label>
+      </div>
+
+      <div class="mt-8 p-5 bg-gray-50 border border-gray-200 rounded-2xl text-xs text-gray-600">
+        <p class="font-medium mb-2">Privacy &amp; Terms</p>
+        <p>We will not share or sell your information with any third parties. We will not spam you or add you to a mailing list unless you specifically authorize it. By submitting this request, you are agreeing to be contacted by Vision Clear Restoration to answer any questions or address any concerns.</p>
+      </div>
+
+      <button onclick="submitRequest()" class="mt-8 w-full bg-green-600 text-white py-6 rounded-3xl text-xl font-medium">Submit Request</button>
+      <button onclick="callNow()" class="mt-4 w-full bg-blue-600 text-white py-6 rounded-3xl text-xl font-medium"> Call Now!</button>
+      <button onclick="goBackToPage4()" class="mt-4 w-full bg-gray-300 py-5 rounded-3xl text-lg">Back</button>
+    </div>
+
+  </div>
+
+  <script>
+    function goToPage2() {
+      const name = document.getElementById('name').value.trim();
+      if (!name) { alert("Please enter at least your Full Name"); return; }
+      document.getElementById('page1').classList.add('hidden');
+      document.getElementById('page2').classList.remove('hidden');
+    }
+
+    function selectHouse(style) {
+      localStorage.setItem('houseStyle', style);
+      document.getElementById('page2').classList.add('hidden');
+      document.getElementById('page3').classList.remove('hidden');
+    }
+
+    function goToPage4() {
+      const casement = parseFloat(document.getElementById('casement').value) || 0;
+      const doubleHung = parseFloat(document.getElementById('doubleHung').value) || 0;
+      const french = parseFloat(document.getElementById('french').value) || 0;
+      const sliding = parseFloat(document.getElementById('sliding').value) || 0;
+
+      let extTotal = (casement * 9) + (doubleHung * 12) + (french * 1.25) + (sliding * 9);
+      if (extTotal < 189) extTotal = 189;
+
+      let intExtTotal = (casement * 15) + (doubleHung * 20) + (french * 2) + (sliding * 15);
+      if (intExtTotal < 325) intExtTotal = 325;
+
+      document.getElementById('extPrice').textContent = '$' + extTotal.toFixed(2);
+      document.getElementById('intExtPrice').textContent = '$' + intExtTotal.toFixed(2);
+
+      document.getElementById('page3').classList.add('hidden');
+      document.getElementById('page4').classList.remove('hidden');
+    }
+
+    function selectEstimate(service) {
+      localStorage.setItem('selectedService', service);
+      document.getElementById('page4').classList.add('hidden');
+      document.getElementById('page5').classList.remove('hidden');
+    }
+
+    function submitRequest() {
+      const times = [];
+      if (document.getElementById('morning').checked) times.push("Morning");
+      if (document.getElementById('afternoon').checked) times.push("Afternoon");
+      if (document.getElementById('evening').checked) times.push("Evening");
+
+      const service = localStorage.getItem('selectedService') || "Not selected";
+      const priceElement = service === "Exterior Only" ? document.getElementById('extPrice') : document.getElementById('intExtPrice');
+      const price = priceElement ? priceElement.textContent : "$0";
+
+      const fullAddress = `${document.getElementById('street').value}, ${document.getElementById('cityStateZip').value}`;
+
+      const body = `Hello,\n\n` +
+        `My name is ${document.getElementById('name').value}. I am inquiring about window cleaning services at ${fullAddress}.\n\n` +
+        `The residence has the following:\n` +
+        `Single Casement: ${document.getElementById('casement').value}\n` +
+        `Single/Double Hung: ${document.getElementById('doubleHung').value}\n` +
+        `French Panes: ${document.getElementById('french').value}\n` +
+        `Sliding Doors: ${document.getElementById('sliding').value}\n\n` +
+        `I would like to schedule: ${service}\n\n` +
+        `I have received an estimate of: ${price}, and would like to discuss further.\n\n` +
+        `My preferred appointment time is: ${times.join(", ") || "Not specified"}\n\n` +
+        `You can reach me at: ${document.getElementById('phone').value}\n\n` +
+        `Thank you,\n` +
+        `${document.getElementById('name').value}\n\n` +
+        `I can't wait to have clean windows!`;
+
+      window.location.href = `mailto:vcrwindowcleaning@gmail.com?subject=Request for Window Cleaning Services&body=${encodeURIComponent(body)}`;
+      alert("Thank you! Your email is ready to send.");
+    }
+
+    function callNow() {
+      window.location.href = "tel:4238630116";
+    }
+
+    function goBackToPage1() { document.getElementById('page2').classList.add('hidden'); document.getElementById('page1').classList.remove('hidden'); }
+    function goBackToPage2() { document.getElementById('page3').classList.add('hidden'); document.getElementById('page2').classList.remove('hidden'); }
+    function goBackToPage3() { document.getElementById('page4').classList.add('hidden'); document.getElementById('page3').classList.remove('hidden'); }
+    function goBackToPage4() { document.getElementById('page5').classList.add('hidden'); document.getElementById('page4').classList.remove('hidden'); }
+  </script>
+</body>
+</html>
